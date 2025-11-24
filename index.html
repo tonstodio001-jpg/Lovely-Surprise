@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blue Flower</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(-45deg, #03040a, #001a3f, #003366, #004080);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    font-family: sans-serif;
+  }
+
+  @keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  .flower {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 35px #3f7dff);
+    transition: transform 1s ease;
+    z-index: 2;
+  }
+
+  .petal {
+    position: absolute;
+    width: 95px;
+    height: 150px;
+    top: 50%;
+    left: 50%;
+    transform-origin: center bottom;
+    border-radius: 100px 100px 0 0;
+    background: radial-gradient(circle at 50% 20%, #8bc1ff, #3c6bd4 70%, #001a3f);
+    transition: transform 1s ease, opacity 1s ease;
+    opacity: 0.85;
+  }
+
+  .petal::after {
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:inherit;
+    background: radial-gradient(circle at 50% 10%, rgba(255,255,255,0.3), transparent 70%);
+  }
+
+  .flower.closed .petal {
+    transform: translate(-50%, -100%) rotate(var(--angle)) scale(0.05);
+    opacity: 0.3;
+  }
+
+  .flower.open .petal {
+    transform: translate(-50%, -100%) rotate(var(--angle)) scale(1);
+    opacity: 1;
+  }
+
+  .petal:nth-child(1) { --angle: 0deg;}
+  .petal:nth-child(2) { --angle: 45deg;}
+  .petal:nth-child(3) { --angle: 90deg;}
+  .petal:nth-child(4) { --angle: 135deg;}
+  .petal:nth-child(5) { --angle: 180deg;}
+  .petal:nth-child(6) { --angle: 225deg;}
+  .petal:nth-child(7) { --angle: 270deg;}
+  .petal:nth-child(8) { --angle: 315deg;}
+
+  .center {
+    position:absolute;
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background: radial-gradient(circle, #d8e4ff 10%, #6f9fff 60%, #142c63 100%);
+    box-shadow: 0 0 25px #4c8cff;
+    transition:1s ease;
+  }
+
+  .flower.open .center {
+    transform:translate(-50%, -50%) scale(1.25);
+    box-shadow: 0 0 40px #7aa8ff;
+  }
+
+  /* البطاقة الوردية المصغرة */
+  .card {
+    position: absolute;
+    bottom: 40px;
+    padding: 12px 25px;
+    background: rgba(255, 182, 193, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+    color: #fff;
+    font-size: 1.2rem;
+    text-align: center;
+    font-weight: bold;
+    z-index: 3;
+    animation: floatCard 3s ease-in-out infinite;
+  }
+
+  @keyframes floatCard {
+    0%, 100% { transform: translateY(0);}
+    50% { transform: translateY(-10px);}
+  }
+
+</style>
+</head>
+<body>
+
+<div class="card">We Love You ♥️ Melisa ♥️</div>
+
+<div class="flower closed" id="flower">
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="center"></div>
+</div>
+
+<script>
+  const flower = document.getElementById('flower');
+  flower.addEventListener('click', () => {
+    flower.classList.toggle('open');
+    flower.classList.toggle('closed');
+  });
+</script>
+
+</body>
+</html>
